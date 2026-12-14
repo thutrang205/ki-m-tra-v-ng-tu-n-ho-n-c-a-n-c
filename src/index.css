@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    background-color: #cde8ff;
+  }
+}
+
+.font-display {
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glossy 3D Button & Badge Shadows matching the reference UI */
+.btn-glossy-blue {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 58%, #0369a1 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 4px rgba(3, 58, 99, 0.45),
+    0 5px 14px rgba(2, 132, 199, 0.35),
+    0 2px 0 #075985;
+}
+.btn-glossy-blue:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.btn-glossy-blue:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.5),
+    0 2px 6px rgba(2, 132, 199, 0.3),
+    0 1px 0 #075985;
+}
+
+.btn-glossy-orange {
+  background: linear-gradient(180deg, #fbbf24 0%, #f97316 58%, #ea580c 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -3px 4px rgba(154, 52, 18, 0.45),
+    0 5px 16px rgba(234, 88, 12, 0.4),
+    0 2px 0 #c2410c;
+}
+.btn-glossy-orange:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.btn-glossy-orange:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.5),
+    0 2px 6px rgba(234, 88, 12, 0.3),
+    0 1px 0 #c2410c;
+}
+
+.btn-glossy-green {
+  background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #059669 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 4px rgba(6, 78, 59, 0.4),
+    0 5px 14px rgba(16, 185, 129, 0.38),
+    0 2px 0 #047857;
+}
+.btn-glossy-green:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.quiz-card-shell {
+  background: linear-gradient(180deg, #ffffff 0%, #f2f8ff 100%);
+  border: 3.5px solid #60b5ff;
+  box-shadow:
+    0 14px 34px rgba(12, 54, 102, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+.speech-bubble-shell {
+  background: #ffffff;
+  border: 2.5px solid #bde0fe;
+  box-shadow:
+    0 10px 24px rgba(15, 58, 104, 0.16),
+    inset 0 -2px 0 rgba(189, 224, 254, 0.4);
+}
+
+/* Character & Science Animations (Compositor-only transforms & opacity) */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes dropletBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
+@keyframes dropletJump {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translateY(-16px) rotate(-4deg) scale(1.06);
+  }
+  60% {
+    transform: translateY(-4px) rotate(3deg) scale(0.98);
+  }
+}
+
+@keyframes vaporRise {
+  0% {
+    transform: translateY(10px) scaleY(0.85);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.92;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-14px) scaleY(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes rainFall {
+  0% {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+}
+
+@keyframes cloudDrift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes scorePop {
+  0% {
+    transform: translateY(6px) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    transform: translateY(-4px) scale(1.1);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-10px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-16px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes confettiBurst {
+  0% {
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(1) rotate(var(--rot, 180deg));
+    opacity: 0;
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.6s ease-in-out infinite;
+}
+
+.animate-droplet-bounce {
+  animation: dropletBounce 2.8s ease-in-out infinite;
+}
+
+.animate-droplet-jump {
+  animation: dropletJump 0.9s ease-in-out infinite;
+}
+
+.animate-vapor-rise {
+  animation: vaporRise 2.4s ease-in-out infinite;
+}
+
+.animate-rain-fall {
+  animation: rainFall 1.3s linear infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 4.5s ease-in-out infinite;
+}
+
+.animate-score-pop {
+  animation: scorePop 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti-piece {
+  animation: confettiBurst 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-droplet-bounce,
+  .animate-droplet-jump,
+  .animate-vapor-rise,
+  .animate-rain-fall,
+  .animate-cloud-drift {
+    animation: none !important;
+  }
+}
